@@ -45,6 +45,7 @@ const config: Config = {
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
+  clientModules: ['./src/clientModules/d3-transition.ts'],
 
   i18n: {
     defaultLocale: 'fr',
