@@ -11,6 +11,10 @@ npm run build      # build de production, échoue sur tout lien ou ancre cassé
 npm run typecheck
 ```
 
+## Build et déploiement
+
+Comme les autres services, l'image est construite par le workflow réutilisable `build.yml` du repo `deploy` (runner self-hosted, registre privé). Le `Dockerfile` construit le site puis le sert avec nginx (stage `runner`). Le build de l'image échoue si le typecheck échoue, si un lien ou une ancre est cassé, ou si une admonition n'est pas rendue.
+
 ## Organisation
 
 | Dossier | Contenu |

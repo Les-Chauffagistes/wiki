@@ -1,31 +1,18 @@
 name: CI
 
 on:
-  pull_request:
   push:
-    branches: [main]
+    branches: ["**"]
+    tags: ["v*.*.*"]
+  pull_request:
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # dates de dernière mise à jour des pages
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run typecheck
-      # Échoue sur tout lien ou ancre cassé (onBrokenLinks: 'throw').
-      - run: npm run build
-      # Une admonition mal écrite (ex. ":::warning Titre" au lieu de
-      # ":::warning[Titre]") est rendue comme du texte brut sans faire
-      # échouer le build : on la détecte dans le HTML généré.
-      - name: Admonitions non rendues
-        run: |
-          if grep -rlE '<p>:::[a-z]*' build --include=index.html; then
-            echo "::error::Admonition non rendue : titre à écrire entre crochets, :::type[Titre]"
-            exit 1
-          fi
+  # Le Dockerfile contrôle aussi le site : typecheck, liens et ancres cassés,
+  # admonitions non rendues. Une image qui se construit est un site valide.
+  build-app:
+    uses: Les-Chauffagistes/deploy/.github/workflows/build.yml@124ead24bec24d7f371115b1a6b14edd20ad591f
+    with:
+      service-name: wiki
+      build-target: runner
+      private-dependencies: false
+    secrets: inherit

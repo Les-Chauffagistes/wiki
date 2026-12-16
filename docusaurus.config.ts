@@ -59,7 +59,6 @@ const config: Config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
           editUrl: `${GITHUB_REPO}/edit/main/`,
-          showLastUpdateTime: true,
         },
         blog: {
           path: 'blog',
