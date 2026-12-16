@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*.*.*"]
+  pull_request:
+
+jobs:
+  # Le Dockerfile contrôle aussi le site : typecheck, liens et ancres cassés,
+  # admonitions non rendues. Une image qui se construit est un site valide.
+  build-app:
+    uses: Les-Chauffagistes/deploy/.github/workflows/build.yml@124ead24bec24d7f371115b1a6b14edd20ad591f
+    with:
+      service-name: wiki
+      build-target: runner
+      private-dependencies: false
+    secrets: inherit

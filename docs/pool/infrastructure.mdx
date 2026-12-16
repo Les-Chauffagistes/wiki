@@ -1,0 +1,92 @@
+---
+sidebar_position: 2
+title: Infrastructure
+description: Par où passent les shares des mineurs, comment la pool bascule en cas de panne et comment les statistiques sont produites.
+---
+
+import {POOL, LINKS} from '@site/src/data/constants';
+
+La pool repose sur la stack open source [ckpool](https://bitbucket.org/ckolivas/ckpool), reconnue pour sa stabilité et sa faible latence.
+
+L'objectif est simple : proposer une pool 100 % française, sans frais, transparente, avec une disponibilité élevée et une bascule automatique en cas d'incident.
+
+Cette page s'adresse aux mineurs. Le détail de la plateforme (orchestration, bases de données, supervision) est dans la section [Technique](/technique).
+
+## Vue d'ensemble
+
+{/* TODO(relecture) : confirmer l'emplacement des pools (texte de l'ancien wiki :
+  « 2 sites physiques séparés », schéma : « Residential Location 1/2 »)
+  et de ckproxy (texte : OVH Île-de-France, schéma : VPS OVH Roubaix). */}
+
+```mermaid
+flowchart TD
+  M[Mineurs] -- "stratum / 3333" --> P[ckproxy]
+  P -- actif --> C1[ckpool primaire]
+  P -. "secours" .-> C2[ckpool de secours]
+  C1 --> E1[exporteur]
+  C2 --> E2[exporteur]
+  E1 --> DB[(Base de données)]
+  E2 --> DB
+  DB --> API[pool-api]
+  API --> H[Heatboard et sites]
+```
+
+Deux chemins coexistent :
+
+1. **Le minage** : les mineurs envoient leurs shares au proxy, qui les relaie à la pool active.
+2. **Les statistiques** : un exporteur lit l'activité de chaque pool, l'enregistre en base, et l'API la met à disposition des sites.
+
+## Le minage : du mineur à la pool
+
+### Un seul point d'entrée : le proxy
+
+Les mineurs se connectent uniquement au proxy Stratum **ckproxy**, hébergé chez OVH :
+
+<pre><code>{POOL.stratumUrl}</code></pre>
+
+Le proxy route le trafic vers la pool active. Avantage : **aucun mineur n'a besoin d'être reconfiguré** en cas de panne.
+
+### Deux pools, en actif/passif
+
+Nous exploitons deux serveurs ckpool physiquement séparés :
+
+- **la pool primaire**, qui reçoit tout le trafic tant qu'elle répond ;
+- **la pool de secours**, utilisée uniquement si la primaire est indisponible.
+
+En cas d'incident (ckpool arrêté, réseau coupé, hôte indisponible…), le proxy bascule immédiatement les mineurs vers la pool de secours. Quand la primaire revient, le retour est automatique.
+
+{/* TODO(relecture) : l'ancien wiki décrivait la primaire sur un cluster Proxmox HA
+  avec deux nœuds Bitcoin Core 28.1, et la secours sur Proxmox sans HA avec un nœud
+  conteneurisé (« mode dégradé »). Est-ce toujours vrai ? Versions à jour ? */}
+
+Chaque pool s'appuie sur son propre nœud Bitcoin Core : la pool construit elle-même ses modèles de bloc, sans dépendre d'un tiers.
+
+## Les statistiques : de la pool au Heatboard
+
+1. **Collecte** : sur chaque serveur ckpool, l'exporteur [ckpool-share-exporter](https://github.com/Les-Chauffagistes/ckpool-share-exporter) lit en continu les journaux de ckpool (shares, état de la pool, statistiques par utilisateur et par worker).
+2. **Stockage** : il les enregistre dans une base PostgreSQL/TimescaleDB, répliquée sur deux machines.
+3. **Agrégation** : [pool-api](https://github.com/Les-Chauffagistes/pool-api) agrège ces données et les publie sur <a href={LINKS.api}>api.chauffagistes-btc.fr</a>.
+4. **Affichage** : le <a href={LINKS.heatboard}>Heatboard</a> et les sites consomment cette API.
+
+:::warning[Ancienne API]
+
+L'ancienne API, servie sur `chauffagistes-pool.fr:3000`, est en cours d'abandon et redirigera vers `api.chauffagistes-btc.fr`. Si vous l'utilisez dans un script ou un outil, passez dès maintenant à la nouvelle.
+
+:::
+
+## Ports et points d'accès
+
+| Usage | Adresse |
+|---|---|
+| Minage (Stratum) | <code>{POOL.stratumUrl}</code> |
+| API publique | <code>{LINKS.api}</code> |
+| Statistiques | <a href={LINKS.heatboard}>Heatboard</a> |
+
+## Objectifs et amélioration continue
+
+Nous améliorons continuellement notre stack pour proposer :
+
+- une disponibilité toujours plus élevée ;
+- une latence très faible ;
+- la meilleure expérience de minage en France ;
+- une transparence maximale sur le fonctionnement.

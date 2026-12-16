@@ -1,0 +1,9 @@
+{
+  "label": "Comprendre",
+  "position": 5,
+  "link": {
+    "type": "generated-index",
+    "slug": "/comprendre",
+    "description": "Le minage, Bitcoin et la chaleur utile expliqués simplement."
+  }
+}
