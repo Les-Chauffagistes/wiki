@@ -5,7 +5,7 @@ description: Rejoindre la communauté, soutenir le projet et monter sa propre po
 
 Rejoindre la communauté, soutenir le projet et monter sa propre pool d'événement.
 
-:::info Section en construction
+:::info[Section en construction]
 Cette section est en cours de rédaction. Pages prévues :
 
 - Discord, X et YouTube

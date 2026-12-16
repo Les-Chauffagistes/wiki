@@ -25,5 +25,6 @@ npm run typecheck
 - **Pas de valeur en dur** : une URL, un port, une adresse ou une difficulté vient de `src/data/constants.ts`.
 - **Invitations Discord** : chaque emplacement du wiki a sa propre invitation, pour mesurer d'où viennent les membres. Ne pas réutiliser celles des sites.
 - **Points à vérifier** : laisser un commentaire `{/* TODO(...) */}` dans la page, invisible pour les lecteurs.
+- **Admonitions** : le titre se met entre crochets, `:::warning[Titre]`. La forme `:::warning Titre` est rendue comme du texte brut (la CI la refuse).
 - **Schémas** en Mermaid (bloc ` ```mermaid `), pour qu'ils restent modifiables dans une PR.
 - Toute modification passe par une PR relue (voir `.github/CODEOWNERS`).

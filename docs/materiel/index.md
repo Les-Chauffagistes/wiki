@@ -5,7 +5,7 @@ description: Guides de configuration des mineurs et conseils pour chauffer en s�
 
 Guides de configuration des mineurs et conseils pour chauffer en sécurité.
 
-:::info Section en construction
+:::info[Section en construction]
 Cette section est en cours de rédaction. Pages prévues :
 
 - Bitaxe et AxeOS

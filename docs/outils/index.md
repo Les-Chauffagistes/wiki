@@ -5,7 +5,7 @@ description: Les outils développés par les Chauffagistes autour de la pool.
 
 Les outils développés par les Chauffagistes autour de la pool.
 
-:::info Section en construction
+:::info[Section en construction]
 Cette section est en cours de rédaction. Pages prévues :
 
 - Heatboard : suivre ses mineurs et enregistrer un worker

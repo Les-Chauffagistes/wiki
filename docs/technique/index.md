@@ -5,7 +5,7 @@ description: La plateforme des Chauffagistes vue de l'intérieur, pour les contr
 
 La plateforme des Chauffagistes vue de l'intérieur, pour les contributeurs et les curieux.
 
-:::info Section en construction
+:::info[Section en construction]
 Cette section est en cours de rédaction. Pages prévues :
 
 - Architecture des services

@@ -6,7 +6,7 @@ description: Tout ce qu'il faut pour connecter votre premier mineur à la pool d
 
 Tout ce qu'il faut pour connecter votre premier mineur à la pool des Chauffagistes.
 
-:::info Section en construction
+:::info[Section en construction]
 Cette section est en cours de rédaction. Pages prévues :
 
 - Les Chauffagistes en 2 minutes
