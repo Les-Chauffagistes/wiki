@@ -9,7 +9,20 @@ const GITHUB_REPO = 'https://github.com/Les-Chauffagistes/wiki';
 const config: Config = {
   title: 'Wiki des Chauffagistes',
   tagline: 'Minage Bitcoin, chaleur utile et pool communautaire française',
-  favicon: 'img/favicon.png',
+  favicon: 'img/favicon-32.png',
+
+  // Mêmes icônes que pool-site (charte graphique).
+  headTags: [
+    ...[16, 64].map((size) => ({
+      tagName: 'link',
+      attributes: {rel: 'icon', type: 'image/png', sizes: `${size}x${size}`, href: `/img/favicon-${size}.png`},
+    })),
+    {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png'}},
+    ...[128, 256, 512].map((size) => ({
+      tagName: 'link',
+      attributes: {rel: 'apple-touch-icon', sizes: `${size}x${size}`, href: `/img/apple-touch-icon-${size}.png`},
+    })),
+  ],
 
   future: {
     v4: true,
@@ -71,7 +84,7 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/social-card.jpg',
+    image: 'img/brand-icon-dark.png',
     colorMode: {
       respectPrefersColorScheme: true,
     },
@@ -79,7 +92,7 @@ const config: Config = {
       title: 'Les Chauffagistes',
       logo: {
         alt: 'Logo des Chauffagistes',
-        src: 'img/logo.webp',
+        src: 'img/brand-icon-round.png',
       },
       items: [
         {type: 'docSidebar', sidebarId: 'wiki', position: 'left', label: 'Wiki'},
