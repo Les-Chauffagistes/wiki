@@ -1,0 +1,77 @@
+---
+sidebar_position: 1
+title: Dictionnaire vulgarisé
+description: Vulgarisation des termes courants relatifs à Bitcoin et plus particulièrement au minage.
+---
+
+import {POOL} from '@site/src/data/constants';
+
+Ce glossaire a pour but de **vulgariser** les termes présentés, et non d'en donner une définition exacte, exhaustive et universelle.
+
+:::note Vulgarisation, pas une norme
+Les définitions privilégient la compréhension à la précision. Chaque terme a son ancre : vous pouvez le citer directement depuis n'importe quelle page (par exemple `/comprendre/dictionnaire#share`).
+:::
+
+{/* TODO(J2) : enrichir à partir de heatboard/doc/glossary.md : worker, best share,
+  difficulté, récompense de bloc, Stratum, solo, multisig, coinbase… */}
+
+## ASIC
+
+**Catégorie :** Matériel
+
+Le terme ASIC désigne la quasi-totalité des appareils de minage Bitcoin actuels.
+
+ASIC signifie *Application-Specific Integrated Circuit*, en français « circuit intégré dédié à une application ». Sur Bitcoin, les calculs réalisés par les mineurs sont très simples et répétitifs : ils exécutent essentiellement une seule tâche ([SHA-256](#hash)). Les puces ASIC sont donc optimisées pour faire exactement cela, très vite et avec une excellente efficacité énergétique.
+
+:::info
+Les ASIC existent depuis longtemps (années 1970–1980) et ont retrouvé une importance majeure avec Bitcoin.
+:::
+
+## Hash
+
+**Catégorie :** Cryptographie
+
+Un hash (« hachage ») est le résultat d'une fonction qui transforme une donnée en une empreinte de taille fixe. Sur Bitcoin, on utilise notamment SHA-256. Le résultat est une suite de 64 caractères hexadécimaux (chiffres de 0 à 9 et lettres de A à F).
+
+Exemple d'un hash valide sur la timechain Bitcoin :
+
+```text
+000000000000000000014de628dd13164c0d591bcc7858837f3821a523e7ec8a
+```
+
+:::tip
+Les hash des blocs valides commencent par beaucoup de zéros : c'est la conséquence de la difficulté.
+:::
+
+## Hashrate
+
+**Catégorie :** Mesure
+
+Le hashrate est la puissance de calcul, exprimée en nombre de [hash](#hash) produits par seconde (H/s). On l'utilise pour mesurer la puissance d'un mineur, d'une ferme, d'une pool ou du réseau Bitcoin entier.
+
+| Préfixe | Symbole | Puissance | Nom du nombre |
+|---|---|---|---|
+| — | H/s | 10⁰ | un |
+| Kilo | kH/s | 10³ | mille |
+| Méga | MH/s | 10⁶ | million |
+| Giga | GH/s | 10⁹ | milliard |
+| Téra | TH/s | 10¹² | billion |
+| Péta | PH/s | 10¹⁵ | billiard |
+| Exa | EH/s | 10¹⁸ | trillion |
+| Zetta | ZH/s | 10²¹ | trilliard |
+
+Lecture rapide : 1 PH/s = 1 000 TH/s ; 1 EH/s = 1 000 PH/s.
+
+## Share
+
+**Catégorie :** Pool
+
+Un share est un [hash](#hash) qui a atteint la cible de difficulté fixée par la pool.
+
+Tous les hash ne sont pas envoyés : transmettre les milliards de milliards de hash produits serait du spam et ralentirait tout. La pool n'accepte que ceux qui atteignent une difficulté minimale, et qui « ont donc une valeur ».
+
+Cette difficulté est choisie par la pool et varie selon la puissance du mineur : plus un mineur est puissant, plus sa difficulté de share est élevée. Chez les Chauffagistes, la difficulté minimale est de **{POOL.minDifficulty}**, et de **{POOL.minDifficultyBitaxe}** pour les Bitaxe (≈ 1 TH/s). Elle s'ajuste ensuite automatiquement à la puissance du mineur.
+
+:::tip Pour visualiser
+Le bloc, c'est le gros lot. Les shares, ce sont les tickets qui prouvent que vous jouez, et à quelle vitesse.
+:::

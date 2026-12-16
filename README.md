@@ -1,43 +1,29 @@
-# Website
+# Wiki des Chauffagistes
 
-This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
+Documentation de la pool des Chauffagistes et de son univers, construite avec [Docusaurus](https://docusaurus.io/).
 
-## Installation
-
-```bash
-npm install
-```
-
-**Note**: feel free to use the package manager of your choice.
-
-## Local Development
+## Développement
 
 ```bash
-npm run start
+npm ci
+npm start          # serveur de dev avec rechargement à chaud
+npm run build      # build de production, échoue sur tout lien ou ancre cassé
+npm run typecheck
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+## Organisation
 
-## Build
+| Dossier | Contenu |
+|---|---|
+| `docs/` | Pages du wiki. L'arborescence donne la barre latérale (`_category_.json` pour le libellé et l'ordre). |
+| `blog/` | Nouveautés : annonces et évolutions techniques, servies sur `/nouveautes`. |
+| `src/data/constants.ts` | Valeurs citées dans plusieurs pages (URL Stratum, adresses, difficultés, invitations Discord). |
+| `static/img/` | Images. |
 
-```bash
-npm run build
-```
+## Règles de rédaction
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
-
-```bash
-USE_SSH=true npm run deploy
-```
-
-Not using SSH:
-
-```bash
-GIT_USER=<Your GitHub username> npm run deploy
-```
-
-If you are using GitHub Pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+- **Pas de valeur en dur** : une URL, un port, une adresse ou une difficulté vient de `src/data/constants.ts`.
+- **Invitations Discord** : chaque emplacement du wiki a sa propre invitation, pour mesurer d'où viennent les membres. Ne pas réutiliser celles des sites.
+- **Points à vérifier** : laisser un commentaire `{/* TODO(...) */}` dans la page, invisible pour les lecteurs.
+- **Schémas** en Mermaid (bloc ` ```mermaid `), pour qu'ils restent modifiables dans une PR.
+- Toute modification passe par une PR relue (voir `.github/CODEOWNERS`).
